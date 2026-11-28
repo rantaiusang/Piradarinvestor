@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b16" />
+  <meta name="description" content="Radar Investor - See Beyond the Market. Gerbang pengguna Pi Network menuju Radar Investor: Pi Network, cryptocurrency, blockchain, Web3, pasar finansial, ekonomi, teknologi, dan investasi." />
+  <title>Radar Investor — See Beyond the Market</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%2300e6a8' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%2300e6a8'/%3E%3Cline x1='32' y1='32' x2='52' y2='18' stroke='%2335d6f2' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Pi Network SDK resmi (CDN resmi Pi Network, tanpa instalasi) -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+  <main class="shell">
+
+    <!-- Visual radar (identitas brand, animasi CSS ringan) -->
+    <div class="radar" aria-hidden="true">
+      <span class="radar-ring r1"></span>
+      <span class="radar-ring r2"></span>
+      <span class="radar-ring r3"></span>
+      <span class="radar-sweep"></span>
+      <span class="radar-core"></span>
+      <span class="radar-blip b1"></span>
+      <span class="radar-blip b2"></span>
+    </div>
+
+    <section class="card">
+      <header class="brand">
+        <h1 class="brand-name">RADAR<span>INVESTOR</span></h1>
+        <p class="tagline">See Beyond the Market.</p>
+      </header>
+
+      <p class="lead">
+        Gerbang komunitas Radar Investor di ekosistem Pi Network.
+        Masuk dengan Pi untuk melanjutkan ke radarinvestor.com —
+        analisis Pi Network, cryptocurrency, blockchain, Web3,
+        pasar finansial, ekonomi, teknologi, dan investasi.
+      </p>
+
+      <div id="banner-browser" class="banner warn hidden" role="note">
+        Untuk login, buka aplikasi ini melalui <strong>Pi Browser</strong>.
+      </div>
+
+      <!-- Panel status koneksi & autentikasi -->
+      <ul class="status" aria-label="Status sistem">
+        <li>Pi SDK <span id="status-sdk" class="pill">memuat…</span></li>
+        <li>Koneksi <span id="status-net" class="pill">…</span></li>
+        <li>Backend <span id="status-api" class="pill">mengecek…</span></li>
+        <li>Autentikasi <span id="status-auth" class="pill">belum login</span></li>
+      </ul>
+
+      <!-- Panel: idle (belum login) -->
+      <div id="panel-idle" class="panel">
+        <button id="btn-login" class="btn btn-primary" type="button" disabled>
+          Login with Pi
+        </button>
+        <p class="hint">
+          Autentikasi ditangani langsung oleh Pi Network. Aplikasi ini tidak
+          pernah menyimpan kredensial Anda.
+        </p>
+      </div>
+
+      <!-- Panel: loading -->
+      <div id="panel-loading" class="panel hidden" aria-live="polite">
+        <div class="spinner" role="status" aria-label="Memproses"></div>
+        <p class="loading-text" id="loading-text">Menyiapkan autentikasi…</p>
+      </div>
+
+      <!-- Panel: sukses -->
+      <div id="panel-success" class="panel hidden">
+        <div class="ok-icon">✓</div>
+        <p class="ok-title">Autentikasi berhasil</p>
+        <p class="ok-sub">
+          Selamat datang <span id="user-name"></span> — mengalihkan ke
+          radarinvestor.com <span id="redirect-countdown"></span>
+        </p>
+        <a id="btn-manual" class="btn btn-ghost" href="https://www.radarinvestor.com">
+          Lanjut sekarang
+        </a>
+      </div>
+
+      <!-- Panel: gagal -->
+      <div id="panel-error" class="panel hidden" role="alert">
+        <div class="err-icon">!</div>
+        <p class="err-title">Autentikasi gagal</p>
+        <p class="err-msg" id="error-msg"></p>
+        <button id="btn-retry" class="btn btn-secondary" type="button">Coba Lagi</button>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>RADAR INVESTOR · See Beyond the Market</p>
+      <p><a href="https://www.radarinvestor.com" target="_blank" rel="noopener">radarinvestor.com</a></p>
+      <p class="fine">
+        Radar Investor adalah aplikasi independen dan tidak berafiliasi
+        dengan, serta tidak disetujui oleh, Pi Network.
+      </p>
+    </footer>
+
+  </main>
+
+  <noscript>
+    <p style="color:#fff;text-align:center;padding:16px">
+      Aplikasi ini membutuhkan JavaScript. Aktifkan JavaScript di Pi Browser.
+    </p>
+  </noscript>
+  <script src="app.js" defer></script>
+</body>
+</html>
