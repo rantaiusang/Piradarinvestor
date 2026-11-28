@@ -4,12 +4,6 @@
 /**
  * RADAR INVESTOR — PI NETWORK BACKEND
  * Express + Vercel Functions
- *
- * Endpoints:
- * GET  /api/config
- * GET  /api/health
- * POST /api/verify
- * POST /api/payments/incomplete
  */
 
 const express = require('express');
@@ -47,6 +41,7 @@ app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+
   res.setHeader(
     'Permissions-Policy',
     'camera=(), microphone=(), geolocation=()'
@@ -143,6 +138,7 @@ app.get('/api/health', (req, res) => {
 ========================================= */
 
 app.post('/api/verify', rateLimit, async (req, res) => {
+
   const accessToken = req.body?.accessToken;
 
   if (
@@ -167,22 +163,41 @@ app.post('/api/verify', rateLimit, async (req, res) => {
     let piResponse;
 
     try {
+      /* PI API: GET /v2/me */
+
       piResponse = await fetch(`${PI_API_BASE}/v2/me`, {
-        method: 'POST',
+        method: 'GET',
         headers: {
           Authorization: `Bearer ${accessToken}`,
           Accept: 'application/json'
         },
         signal: controller.signal
       });
+
     } finally {
       clearTimeout(timeout);
     }
 
-    if (!piResponse.ok) {
+    /* DIAGNOSTIC: STATUS ONLY, NEVER LOG TOKEN */
+
+    console.log(
+      '[PI VERIFY] HTTP status:',
+      piResponse.status
+    );
+
+    if (piResponse.status === 401) {
       return res.status(401).json({
         ok: false,
-        error: 'invalid_token'
+        error: 'invalid_token',
+        piStatus: 401
+      });
+    }
+
+    if (!piResponse.ok) {
+      return res.status(502).json({
+        ok: false,
+        error: 'pi_api_error',
+        piStatus: piResponse.status
       });
     }
 
@@ -204,7 +219,13 @@ app.post('/api/verify', rateLimit, async (req, res) => {
     });
 
   } catch (error) {
+
     const isTimeout = error.name === 'AbortError';
+
+    console.error(
+      '[PI VERIFY] Connection error:',
+      isTimeout ? 'timeout' : 'unreachable'
+    );
 
     return res.status(502).json({
       ok: false,
@@ -223,6 +244,22 @@ app.post(
   '/api/payments/incomplete',
   rateLimit,
   (req, res) => {
+
+    const paymentId = req.body?.paymentId;
+
+    if (
+      typeof paymentId !== 'string' ||
+      !paymentId.trim()
+    ) {
+      return res.status(400).json({
+        ok: false,
+        error: 'invalid_payment_id'
+      });
+    }
+
+    // Saat ini hanya menerima notifikasi.
+    // Belum melakukan approve atau complete.
+
     return res.status(200).json({
       ok: true,
       received: true
@@ -247,7 +284,7 @@ app.use((req, res) => {
 ========================================= */
 
 app.use((err, req, res, next) => {
-  // Jangan mencetak request body karena mungkin berisi accessToken.
+
   console.error(
     '[RADAR INVESTOR]',
     req.method,
