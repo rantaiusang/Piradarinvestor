@@ -1,0 +1,224 @@
+/* =====================================================================
+   RADAR INVESTOR — Pi Network dApp
+   Mobile-first · dark navy · aksen cyan/hijau · animasi ringan
+   ===================================================================== */
+
+:root {
+  --bg: #060b16;
+  --bg-glow: #0d1b33;
+  --card: rgba(11, 20, 38, 0.92);
+  --line: #1c2b4a;
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --text: #f2f6fd;
+  --muted: #8fa1c2;
+  --accent: #00e6a8;
+  --accent-2: #35d6f2;
+  --bad: #ff6b81;
+  --warn: #ffcf5c;
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(900px 480px at 50% -12%, var(--bg-glow) 0%, rgba(13, 27, 51, 0) 62%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.shell {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 28px 18px calc(28px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- Visual radar ---------- */
+.radar { position: relative; width: 150px; height: 150px; margin: 4px auto 20px; }
+.radar-ring, .radar-sweep, .radar-core, .radar-blip {
+  position: absolute; border-radius: 50%;
+}
+.radar-ring { inset: 0; border: 1px solid rgba(53, 214, 242, 0.22); }
+.radar-ring.r2 { inset: 16%; }
+.radar-ring.r3 { inset: 32%; border-color: rgba(53, 214, 242, 0.14); }
+.radar-sweep {
+  inset: 0;
+  background: conic-gradient(from 0deg,
+    rgba(0, 230, 168, 0.38) 0deg,
+    rgba(0, 230, 168, 0.06) 55deg,
+    rgba(0, 230, 168, 0) 90deg);
+  animation: radar-sweep 4.5s linear infinite;
+}
+.radar-core {
+  inset: 46%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(0, 230, 168, 0.8);
+}
+.radar-blip {
+  width: 6px; height: 6px;
+  background: var(--accent-2);
+  animation: blip 4.5s ease-out infinite;
+}
+.radar-blip.b1 { top: 22%; left: 64%; }
+.radar-blip.b2 { top: 58%; left: 26%; animation-delay: 2.2s; }
+
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+@keyframes blip {
+  0%, 12% { opacity: 0; }
+  16%     { opacity: 1; }
+  60%     { opacity: 0.25; }
+  100%    { opacity: 0; }
+}
+
+/* ---------- Kartu utama ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.brand { text-align: center; margin-bottom: 4px; }
+.brand-name {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.brand-name span { color: var(--accent); font-weight: 300; margin-left: 6px; }
+.tagline {
+  margin: 4px 0 0;
+  color: var(--accent-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.lead { color: var(--muted); font-size: 14px; margin: 14px 0 0; text-align: center; }
+
+/* ---------- Banner peringatan ---------- */
+.banner {
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 13px;
+  margin-top: 14px;
+}
+.banner.warn {
+  color: var(--warn);
+  background: rgba(255, 207, 92, 0.08);
+  border: 1px solid rgba(255, 207, 92, 0.35);
+}
+
+/* ---------- Status ---------- */
+.status { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
+.status li {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; font-size: 13px; color: var(--muted);
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+.pill {
+  font-size: 12px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted); white-space: nowrap;
+}
+.pill.ok   { color: var(--accent); border-color: rgba(0, 230, 168, 0.45); background: rgba(0, 230, 168, 0.08); }
+.pill.bad  { color: var(--bad);    border-color: rgba(255, 107, 129, 0.45); background: rgba(255, 107, 129, 0.08); }
+.pill.warn { color: var(--warn);   border-color: rgba(255, 207, 92, 0.45);  background: rgba(255, 207, 92, 0.08); }
+.pill.busy { color: var(--accent-2); border-color: rgba(53, 214, 242, 0.45); background: rgba(53, 214, 242, 0.08); }
+
+/* ---------- Panel & tombol ---------- */
+.panel { margin-top: 20px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 52px;
+  padding: 14px 18px;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.02em;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+  font-family: inherit;
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-primary {
+  color: #05231a;
+  background: linear-gradient(135deg, var(--accent) 0%, #17c9b0 60%, var(--accent-2) 135%);
+}
+.btn-primary:not(:disabled):active { filter: brightness(0.92); }
+.btn-secondary {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--line);
+}
+.btn-ghost {
+  color: var(--accent);
+  background: transparent;
+  border-color: rgba(0, 230, 168, 0.4);
+}
+.hint { color: var(--muted); font-size: 12.5px; text-align: center; margin: 12px 0 0; }
+
+/* ---------- Loading spinner (CSS-only, ringan) ---------- */
+.spinner {
+  width: 34px; height: 34px; margin: 6px auto 12px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { text-align: center; color: var(--muted); font-size: 14px; margin: 0; }
+
+/* ---------- Sukses & error ---------- */
+.ok-icon, .err-icon {
+  width: 46px; height: 46px; margin: 4px auto 10px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 22px;
+}
+.ok-icon  { color: var(--accent); border: 2px solid rgba(0, 230, 168, 0.5); }
+.err-icon { color: var(--bad);    border: 2px solid rgba(255, 107, 129, 0.5); }
+.ok-title, .err-title { text-align: center; font-weight: 700; font-size: 17px; margin: 0 0 6px; }
+.ok-sub  { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+.err-msg { text-align: center; color: var(--bad); font-size: 14px; margin: 0 0 16px; }
+
+/* ---------- Footer ---------- */
+.foot {
+  text-align: center; color: var(--muted);
+  font-size: 12.5px;
+  margin-top: auto; padding-top: 24px;
+}
+.foot a { color: var(--accent-2); text-decoration: none; }
+.fine { opacity: 0.75; }
+
+/* ---------- Tablet ke atas ---------- */
+@media (min-width: 480px) {
+  .shell { padding-top: 48px; }
+  .radar { width: 180px; height: 180px; }
+  .card { padding: 30px 26px; }
+}
+
+/* ---------- Hormati preferensi pengguna: kurangi animasi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .radar-blip, .spinner { animation: none !important; }
+}
